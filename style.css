@@ -11,8 +11,8 @@ a{color:#a3245f}a:hover{color:var(--plum)}
 .top nav a{margin-left:18px;text-decoration:none;font-weight:600;color:var(--muted);font-size:.95rem}
 .top nav a:hover{color:var(--plum)}
 .hero{position:relative;margin-top:4px}
-.hero .banner{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%;border-radius:28px;box-shadow:0 20px 50px -20px #a3245f55}
-.intro{text-align:center;margin-top:-64px;position:relative}
+.hero .banner{display:block;width:100%;height:auto;aspect-ratio:1280/488;object-fit:cover;background:#f6c7c0;border-radius:28px;box-shadow:0 20px 50px -20px #a3245f55}
+.intro{text-align:center;margin-top:28px;position:relative}
 .avatar{width:128px;height:128px;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 30px -10px #3b1d3a66;object-fit:cover}
 h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.4em 0 .2em;letter-spacing:-.02em}
 .tag{font-size:1.15rem;color:var(--muted);margin:0 auto;max-width:34ch}
@@ -28,9 +28,35 @@ box-shadow:0 6px 20px -10px #3b1d3a40;border:1px solid #f3e1e8;transition:transf
 .dots{height:6px;max-width:120px;margin:0 auto 14px;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--peach),var(--lilac))}
 footer{margin:56px 0 0;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
 footer a{margin:0 10px;color:var(--muted)}
-.doc{max-width:760px;margin:10px auto 0;background:var(--card);border-radius:var(--r);padding:34px clamp(20px,5vw,48px);box-shadow:0 10px 30px -16px #3b1d3a44;border:1px solid #f3e1e8}
+.doc{position:relative;overflow:hidden;max-width:760px;margin:10px auto 0;background:var(--card);border-radius:var(--r);padding:34px clamp(20px,5vw,48px);box-shadow:0 10px 30px -16px #3b1d3a44;border:1px solid #f3e1e8}
 .doc h1{font-size:clamp(1.8rem,4vw,2.4rem);margin-top:0}
 .doc h2{font-size:1.15rem;margin-top:1.8rem;padding-top:1rem;border-top:1px solid #f3e1e8}
 .doc code{background:#fbeff4;padding:1px 5px;border-radius:5px}
-@media (max-width:560px){.links{grid-template-columns:1fr}.intro{margin-top:-52px}.avatar{width:104px;height:104px}.top nav a{margin-left:12px}.hero .banner{border-radius:20px;aspect-ratio:4/3}}
+@media (max-width:560px){.links{grid-template-columns:1fr}.top nav a{margin-left:12px}.hero .banner{border-radius:20px;aspect-ratio:1280/488}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Terms + Privacy decoration (words unchanged) */
+.doc::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--pink),var(--peach),var(--lilac))}
+.doc h1{display:inline-block;background:linear-gradient(90deg,#a3245f,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:6px}
+.doc h1+p em{display:inline-block;font-style:normal;font-size:.85rem;background:#fbeff4;color:var(--muted);padding:3px 12px;border-radius:999px}
+.doc h2{display:flex;align-items:center;gap:10px}
+.doc h2::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--peach))}
+.doc ul{padding-left:0;list-style:none}
+.doc li{position:relative;padding:10px 14px 10px 38px;margin:8px 0;background:#fff8f3;border-radius:14px;border:1px solid #f6e4ea}
+.doc li::before{content:"\2665";position:absolute;left:14px;top:10px;color:var(--pink)}
+/* Fun motion (off when the computer asks for less motion) */
+@media (prefers-reduced-motion:no-preference){
+.links a:hover{transform:translateY(-4px) scale(1.03)}
+.links a:hover svg{animation:wiggle .5s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+.about{transition:transform .25s,box-shadow .25s}
+.about:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:0 16px 30px -14px #a3245f55}
+.intro h1{position:relative;display:inline-block}
+.intro h1::before,.intro h1::after{content:"\2726";position:absolute;font-size:.45em;animation:twinkle 2.4s ease-in-out infinite}
+.intro h1::before{left:-1.1em;top:.1em;color:var(--pink)}
+.intro h1::after{right:-1.1em;top:.5em;color:var(--peach);animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+@supports (animation-timeline:view()){
+.links li,.about,.doc h2,.doc li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+}
